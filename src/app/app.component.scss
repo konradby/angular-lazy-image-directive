@@ -1,0 +1,10 @@
+.images-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.image-item {
+  display: flex;
+  flex: 1 1 33.3333%;
+  padding: 1rem;
+}

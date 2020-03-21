@@ -1,0 +1,19 @@
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { ImageInfo } from "./images.model";
+
+@Injectable({
+  providedIn: "root"
+})
+export class ImagesService {
+  apiUrl = "https://jsonplaceholder.typicode.com";
+
+  constructor(private httpClient: HttpClient) {}
+
+  getImages(): Observable<ImageInfo[]> {
+    return this.httpClient.get<ImageInfo[]>(
+      `${this.apiUrl}/albums/1/photos?_limit=50`
+    );
+  }
+}
