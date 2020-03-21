@@ -1,29 +1,5 @@
 import { Directive, ElementRef, HostBinding, Input, Renderer2 } from "@angular/core";
-
-/*
-  Add this CSS to your global css file in order to show spinner!
-  Customize it if you want!
-
-  @keyframes lazy-load-spinner {
-    to {transform: rotate(360deg);}
-  }
-
-  .lazy-load-spinner::before {
-    content: '';
-    box-sizing: border-box;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 20px;
-    height: 20px;
-    margin-top: -10px;
-    margin-left: -10px;
-    border-radius: 50%;
-    border: 2px solid #ccc;
-    border-top-color: #000;
-    animation: lazy-load-spinner .6s linear infinite;
-  }
-*/
+import { spinnerPlaceholderBase64, staticPlaceholderImageBase64 } from './lazy-image.config';
 
 @Directive({
   selector: "[appLazyImage]"
@@ -34,44 +10,38 @@ export class LazyImageDirective {
   @Input() rootMargin = "200px";
   @Input() showLoader = true;
   @Input() showFade = true;
-  @Input() fadeTransitionTime = "400ms";
+  @Input() fadeTransitionTime = "500ms";
 
   constructor(private el: ElementRef, private renderer: Renderer2) {
-    this.maybeAddFade();
-    this.maybeAddLoader();
+    this.initConfig();
   }
 
   ngAfterViewInit() {
     this.canLazyLoad() ? this.lazyLoadImage() : this.loadImage();
   }
 
-  private maybeAddFade() {
+  private initConfig() {
+    this.addPlaceholderImage();
+
+    if (this.showFade) {
+      this.addTransition();
+    }
+  }
+
+  private addTransition() {
     this.renderer.setStyle(
       this.el.nativeElement,
       "transition",
       `${this.fadeTransitionTime} ease-in-out`
     );
+  }
 
-    if (this.showFade && !this.showLoader) {
-      this.renderer.setStyle(this.el.nativeElement, "opacity", "0");
+  private addPlaceholderImage(): void {
+    if (this.showLoader) {
+      this.srcAttr = spinnerPlaceholderBase64;
+    } else {
+      this.srcAttr = staticPlaceholderImageBase64;
     }
-  }
-
-  private maybeAddLoader() {
-    if (!this.showLoader) {
-      return;
-    }
-
-    this.addLoader();
-  }
-
-  private addLoader(): void {
-    this.renderer.setStyle(this.el.nativeElement, "position", "relative");
-    this.renderer.addClass(this.el.nativeElement, "lazy-load-spinner");
-  }
-
-  private removeLoader(): void {
-    this.renderer.removeClass(this.el.nativeElement, "lazy-load-spinner");
   }
 
   private canLazyLoad() {
@@ -94,8 +64,6 @@ export class LazyImageDirective {
   }
 
   private loadImage() {
-    this.removeLoader();
-
     if (this.showFade) {
       this.renderer.setStyle(this.el.nativeElement, "opacity", "0");
     }

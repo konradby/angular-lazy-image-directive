@@ -14,7 +14,7 @@ export class ImagesService {
 
   getImages(): Observable<ImageInfo[]> {
     return this.httpClient
-      .get<ImageInfo[]>(`${this.apiUrl}/albums/1/photos?_limit=50`)
+      .get<ImageInfo[]>(`${this.apiUrl}/albums/9/photos?_limit=50`)
       .pipe(
         catchError(() => of(mockImages))
       )
