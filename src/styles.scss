@@ -32,3 +32,23 @@
     width: 1170px;
   }
 }
+
+@keyframes lazy-load-spinner {
+  to {transform: rotate(360deg);}
+}
+
+.lazy-load-spinner::before {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  margin-left: -20px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  border-top-color: #000;
+  animation: lazy-load-spinner .6s linear infinite;
+}
