@@ -1,10 +1,10 @@
-import { Directive, ElementRef, HostBinding, Input, Renderer2 } from "@angular/core";
+import { Directive, ElementRef, HostBinding, Input, OnInit, Renderer2 } from "@angular/core";
 import { spinnerPlaceholderBase64, staticPlaceholderImageBase64 } from './lazy-image.config';
 
 @Directive({
   selector: "[appLazyImage]"
 })
-export class LazyImageDirective {
+export class LazyImageDirective implements OnInit {
   @HostBinding("attr.src") srcAttr = null;
   @Input() src: string;
   @Input() rootMargin = "200px";
@@ -12,7 +12,9 @@ export class LazyImageDirective {
   @Input() showFade = true;
   @Input() fadeTransitionTime = "500ms";
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {
+  constructor(private el: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit(): void {
     this.initConfig();
   }
 
@@ -25,6 +27,7 @@ export class LazyImageDirective {
 
     if (this.showFade) {
       this.addTransition();
+      this.renderer.setStyle(this.el.nativeElement, "opacity", "0");
     }
   }
 
