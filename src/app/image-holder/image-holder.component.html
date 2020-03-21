@@ -2,7 +2,7 @@
   <h2 class="image-holder__title">{{ imageInfo.title }}</h2>
 
   <ng-container *ngIf="showFade">
-    With loader
+    With fade
     <img
       class="image-holder__image"
       [src]="imageInfo.url"
@@ -13,7 +13,7 @@
     />
   </ng-container>
   <ng-container *ngIf="!showFade">
-    With fade
+    With loader
     <img
       class="image-holder__image"
       [src]="imageInfo.url"
